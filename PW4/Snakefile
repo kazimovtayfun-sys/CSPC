@@ -1,0 +1,77 @@
+SESSION_A_RESULTS = expand(
+    "results/A_{name}",
+    name=[
+        "summary.txt",
+        "describe.csv",
+        "linear_coefficients.csv",
+        "linear_metrics.csv",
+        "polynomial.csv",
+        "knn_sweep.csv",
+        "knn_scaling.csv",
+        "knn_splits.csv",
+        "tree_sweep.csv",
+        "tree_top.txt",
+        "metrics.csv",
+        "thresholds.csv",
+        "importance.csv",
+        "physics_bonus.csv",
+        "scatter.png",
+        "residuals.png",
+        "knn_sweep.png",
+        "tree_sweep.png",
+        "importance.png",
+    ],
+)
+SESSION_B_RESULTS = expand(
+    "results/B_{name}",
+    name=[
+        "feature_summary.csv",
+        "raw_pc1.csv",
+        "scaled_variance.csv",
+        "scaled_loadings.csv",
+        "kmeans_starts.csv",
+        "elbow.csv",
+        "cluster_centers.csv",
+        "agreement.csv",
+        "crosstabs.csv",
+        "bonus.csv",
+        "scree.png",
+        "pca_unlabeled.png",
+        "elbow.png",
+        "pca_clusters.png",
+    ],
+)
+
+
+rule all:
+    input:
+        SESSION_A_RESULTS,
+        SESSION_B_RESULTS,
+
+
+rule fetch:
+    input:
+        script="fetch_concrete.py",
+    output:
+        "data/concrete.csv",
+    shell:
+        "python {input.script:q}"
+
+
+rule session_a:
+    input:
+        concrete=rules.fetch.output,
+        script="sessionA.py",
+    output:
+        SESSION_A_RESULTS,
+    shell:
+        "python {input.script:q}"
+
+
+rule session_b:
+    input:
+        script="sessionB.py",
+    output:
+        SESSION_B_RESULTS,
+    shell:
+        "python {input.script:q}"

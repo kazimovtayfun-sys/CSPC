@@ -1,0 +1,10 @@
+|--- age <= 42.00
+|   |--- cement <= 257.70
+|   |   |--- truncated branch of depth 7
+|   |--- cement >  257.70
+|   |   |--- truncated branch of depth 7
+|--- age >  42.00
+|   |--- superplastic <= 6.45
+|   |   |--- truncated branch of depth 7
+|   |--- superplastic >  6.45
+|   |   |--- truncated branch of depth 5

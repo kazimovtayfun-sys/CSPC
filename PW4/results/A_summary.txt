@@ -1,0 +1,33 @@
+Input rows: 1030. Exact duplicate rows removed: 25.
+Cleaned rows: 1005.
+Missing values by column:
+cement          0
+slag            0
+ash             0
+water           0
+superplastic    0
+coarse_agg      0
+fine_agg        0
+age             0
+strength        0
+Pearson r with strength (descriptive):
+cement    0.488283
+age       0.337367
+Regression split: 804 train, 201 test.
+Linear test residual by age (days, actual minus predicted MPa):
+               size       mean    median
+age
+(-0.001, 7.0]    56 -10.405973 -9.545167
+(7.0, 28.0]      89   4.569609  3.991661
+(28.0, 90.0]     27   9.196549  7.521843
+(90.0, inf]      29   2.354513  4.704073
+Polynomial degree selected by minimum training CV RMSE: 3.
+Class proportions (1 = strength >= 40 MPa):
+               all     train      test
+strength
+0         0.641791  0.641791  0.641791
+1         0.358209  0.358209  0.358209
+Classification split: 804 train, 201 test.
+Selected KNN K: 1. Selected tree max_depth: 8.
+KNN split accuracy: mean 0.85274, sample SD 0.01433, range 0.03483.
+Tree threshold selected by minimum training OOF cost (3 × FP + FN): 0.7.

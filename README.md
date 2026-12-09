@@ -355,3 +355,7 @@ full precision is retained in the JSON files. Tiny probabilities may underflow
 to zero in JSON and are displayed as upper bounds in the text report.
 
 Tested with Python 3.11.9, pandas 3.1.1, NumPy 2.4.6, SciPy 1.17.1, and Matplotlib 3.11.2.
+
+## PW4 — Supervised and unsupervised machine learning
+
+The [PW4 report](PW4/) covers concrete strength prediction, wine clustering, and the Snakemake workflow that regenerates the results.
