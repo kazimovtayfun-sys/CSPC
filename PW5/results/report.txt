@@ -1,0 +1,14 @@
+Earthquake estimates
+Times are in seconds from the start of each recording.
+
+Event A
+  P arrived at 108.42 s and S at 144.08 s (lag 35.66 s).
+  Distance 306.13 +/- 8.58 km for a 1 s uncertainty in S. Origin time 59.04 s.
+  Raw horizontal PGV 1.51049 cm/s. Magnitude 6.66.
+
+Event B
+  P arrived at 84.25 s and S at 102.43 s (lag 18.18 s).
+  Distance 156.07 +/- 8.58 km for a 1 s uncertainty in S. Origin time 59.08 s.
+  Raw horizontal PGV 0.57113 cm/s. Magnitude 5.36.
+
+Event B was closer to the station. Event A was stronger.

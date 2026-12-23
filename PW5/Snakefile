@@ -1,0 +1,34 @@
+FIGURES = expand("results/{plot}.png", plot=[
+    "01_record", "02_spectra", "03_filter", "04_envelopes",
+    "05_arrivals", "06_distance", "07_spectrogram", "08_magnitude",
+])
+
+
+rule all:
+    input:
+        "results/events.csv",
+        "results/report.txt",
+        FIGURES,
+
+
+rule analyse:
+    input:
+        "data/seismogram_A.csv",
+        "data/seismogram_B.csv",
+        "analyse.py",
+        "figures.py",
+    output:
+        events="results/events.csv",
+        figures=FIGURES,
+    shell:
+        "python analyse.py"
+
+
+rule report:
+    input:
+        "results/events.csv",
+        "report.py",
+    output:
+        "results/report.txt",
+    shell:
+        "python report.py"
